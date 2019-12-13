@@ -18,7 +18,6 @@ Root - User - ${uid} - uid : ${uid}
      - TreeDecoration - ${TreeKey} - Decoration(max <= 100) - ${DecorationKey} - kind : num
                                                                                - posX : num
                                                                                - posY : num
-                                                                               - timestamp : num
                                                                                - message: string
                                                                                - date : num
                                                                                - month : num
