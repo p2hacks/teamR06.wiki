@@ -1,6 +1,6 @@
 管理者：b1018194 Ito Hajime 
 <br>
-!12/12 update
+!12/13 update
 # サーバー関連の話題（設計・仕様）など参照したいときに使ってください:)
 
 ## データ構造
@@ -40,7 +40,7 @@ Root - User - ${uid} - uid : ${uid}
                            - locationY : num
                            - PartyKey : ${PartyKey}
 ```
-#### 説明
+### 説明
 |パス|説明|
 |:---|:---|
 |/User|プライベート情報を格納できる。uid,pidの管理をしている(pidはパブリック)|
@@ -49,6 +49,23 @@ Root - User - ${uid} - uid : ${uid}
 |/TreePot|ツリーを育てるための植木鉢のデータを格納する|
 |/Account|ユーザの位置情報を格納する|
 |/Party|オフ会の情報を格納する|
+
+### HTTPメソッドまとめ
+|パス|HTTPメソッド|リクエスト情報|レスポンス情報|機能説明|
+|:---|:---|:---|:---|:---|
+|/Account|POST|{locationX: num, locationY: num, pid: pid}|nul|位置情報を更新する|
+|/Account|GET|{uid: uid}|{pid : pid}|uidからpidを生成して返す(初期処理用)|
+|/Tree|POST|{owner: pid, TreeName: string, locationX: num, locationY: num}|{TreeKey: TreeKey}|Tree(実態)を作成し、そのTreeのTreeKeyを返す|
+|/Tree|GET|{locationX: num, locationY: num, distance: num}|[{locationX: num, locationY: num, owner: pid, TreeKey: TreeKey, TreeName: string, point: num}]|Mapに表示するためのdistance以内のTree情報をオブジェクト配列で返す|
+|/Tree|PUT|{TreeKey: TreeKey}|nul|Treeにポイントを加算する(Transaction)|
+|/TreePot|POST|{locationX: num, locationY: num, TreeKey: TreeKey}|nul|植木鉢セッションを開始する|
+|/TreePot|GET|{locationX: num, locationY: num, owner: pid, distance: num}|[{TreeKey: TreeKey, TreeName: string, isNear: boolean, locationX: num, locationY: num}]|自分の管理下にある(自分の作成した)ツリーをオブジェクト配列で返す|
+|/TreePot|DELETE|{TreeKey: TreeKey}|nul|植木鉢セッションを終了する|
+|/TreePot/View|GET|{locationX: num, locationY: num, distance: num}|[{locationX: num, locationY: num, TreeKey: TreeKey}]|distance以内にあるTreePotをすべてオブジェクト配列で返す|
+|/Party|POST|{locationX: num, locationY: num, owner: pid, kind: num, message: string, dueday: num, duemonth: num, dueyear: num, title: string}|nul|Partyを作成する|
+|/Party|GET|{locationX: num, locationY: num, distance: num}|[{locationX: num, locationY: num, owner: pid, kind: num, message: string, dueday: num, dueyear: num, title: string}]|distance以内にあるPartyをオブジェクト配列で返す|
+|/Party|DELETE|nul|nul|期限切れのPartyを削除する(1日1回自動実行される)|
+|/HotSpot|GET|{locationX: num, locationY: num, distance: num}|[{locationX: num, locationY: num, n: num}]|ユーザの集中している地域を独自の計算で算出しオブジェクト配列で返す|
 
 ## TreePotSystem（植木鉢システム）
 #### 目的：ツリーを育てるに値するかを様々な条件で判断し、ツリーを最適な場所で育てるためのシステム
