@@ -56,6 +56,7 @@ Root - User - ${uid} - uid : ${uid}
 - `distance`は自分の位置から取得したい情報までの半径距離を示す
 - `/HotSpot GET`におけるレスポンス情報の`n: num`はHotSpotを形成するグループの人数を示す
 - `/TreePot GET`における`isNear : boolean`は元にした位置情報`locationX, locationY`から有効距離`distance`以内に存在するかを示す
+
 |パス|HTTPメソッド|リクエスト情報|レスポンス情報|機能説明|
 |:---|:---|:---|:---|:---|
 |/Account|POST|{locationX: num, locationY: num, pid: pid}|nul|位置情報を更新する|
