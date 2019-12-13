@@ -23,6 +23,7 @@ Root - User - ${uid} - uid : ${uid}
                                                                                - date : num
                                                                                - month : num
                                                                                - year : num
+                                                                               - DecorationKey: ${DecorationKey}
 
      - TreePot - ${TreePotKey} - locationX : num //Session一時的
                                - locationY : num
