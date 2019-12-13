@@ -20,6 +20,9 @@ Root - User - ${uid} - uid : ${uid}
                                                                                - posY : num
                                                                                - timestamp : num
                                                                                - message: string
+                                                                               - date : num
+                                                                               - month : num
+                                                                               - year : num
 
      - TreePot - ${TreePotKey} - locationX : num //Session一時的
                                - locationY : num
