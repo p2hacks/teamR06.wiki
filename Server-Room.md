@@ -90,7 +90,8 @@ Root - User - ${uid} - uid : ${uid}
 |/TreeDecoration|POST|{kind: num, posX: num, posY: num, message: string, date: num, month: num, year: num, TreeKey: TreeKey}|nul|Decorationを追加|
 |/TreeDecoration|GET|{TreeKey: TreeKey}|[{kind: num, posX: num, posY: num, message: string, date: num, month: num, year: num}]|TreeKeyのDecorationをオブジェクト配列で返す|
 |/Flyer|POST|{year: num, month: num, date: num, message: string, time: string, FlyerKey: FlyerKey, locationX: num, locationY: num}|{FlyerKey: FlyerKey}|Flyerを追加して、そのFlyerのFlyerKeyを取得する|
-|/Flyer|GET|{locationX: num, locationY: num}|[{year: num, month: num, date: num, message: string, time: string, FlyerKey: FlyerKey, locationX: num, locationY: num}]|自分と一定の距離にある人の持つFlyerをすべて取得する|
+|/Flyer|PUT|{FlyerKey: FlyerKey, locationX: num, locationY: num}|nul|Flyerの位置を更新して、そのFlyerのFlyerKeyを取得する|
+|/Flyer|GET|{locationX: num, locationY: num, distance: num}|[{year: num, month: num, date: num, message: string, time: string, FlyerKey: FlyerKey}]|自分と一定の距離にある人の持つFlyerをすべて取得する|
 
 ## TreePotSystem（植木鉢システム）
 #### 目的：ツリーを育てるに値するかを様々な条件で判断し、ツリーを最適な場所で育てるためのシステム
