@@ -56,14 +56,13 @@ Root - User - ${uid} - uid : ${uid}
 ### 説明
 |パス|説明|
 |:---|:---|
-|/Flyer|POST|{year: num, month: num, date: num, message: string, time: string, FlyerKey: FlyerKey, locationX: num, locationY: num}|{FlyerKey: FlyerKey}|Flyerを追加して、そのFlyerのFlyerKeyを取得する|
-|/Flyer|GET|{locationX: num, locationY: num}|[{year: num, month: num, date: num, message: string, time: string, FlyerKey: FlyerKey, locationX: num, locationY: num}]|自分と一定の距離にある人の持つFlyerをすべて取得する|
 |/User|プライベート情報を格納できる。uid,pidの管理をしている(pidはパブリック)|
 |/Tree|ツリーの実態となるデータを格納する。|
 |/TreeDecoration|ツリーの装飾品の情報を格納する|
 |/TreePot|ツリーを育てるための植木鉢のデータを格納する|
 |/Account|ユーザの位置情報を格納する|
 |/Party|オフ会の情報を格納する|
+|/Flyer|Flyerを格納する|
 
 ### HTTPメソッドまとめ
 - POST, PUTはJSON受け取りJSON返し、GET,DELETEはParam受け取りJSON返し
@@ -90,6 +89,8 @@ Root - User - ${uid} - uid : ${uid}
 |/HotSpot|GET|{locationX: num, locationY: num, distance: num}|[{locationX: num, locationY: num, n: num}]|ユーザの集中している地域を独自の計算で算出しオブジェクト配列で返す|
 |/TreeDecoration|POST|{kind: num, posX: num, posY: num, message: string, date: num, month: num, year: num, TreeKey: TreeKey}|nul|Decorationを追加|
 |/TreeDecoration|GET|{TreeKey: TreeKey}|[{kind: num, posX: num, posY: num, message: string, date: num, month: num, year: num}]|TreeKeyのDecorationをオブジェクト配列で返す|
+|/Flyer|POST|{year: num, month: num, date: num, message: string, time: string, FlyerKey: FlyerKey, locationX: num, locationY: num}|{FlyerKey: FlyerKey}|Flyerを追加して、そのFlyerのFlyerKeyを取得する|
+|/Flyer|GET|{locationX: num, locationY: num}|[{year: num, month: num, date: num, message: string, time: string, FlyerKey: FlyerKey, locationX: num, locationY: num}]|自分と一定の距離にある人の持つFlyerをすべて取得する|
 
 ## TreePotSystem（植木鉢システム）
 #### 目的：ツリーを育てるに値するかを様々な条件で判断し、ツリーを最適な場所で育てるためのシステム
