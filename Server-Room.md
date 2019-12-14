@@ -54,6 +54,7 @@ Root - User - ${uid} - uid : ${uid}
 |/Party|オフ会の情報を格納する|
 
 ### HTTPメソッドまとめ
+- POST, PUTはJSON受け取りJSON返し、GET,DELETEはParam受け取りJSON返し
 - `locationX, locationY`はGPSの値を示す
 - `pid, uid, TreeKey`はデータベース上のKEYを示す
 - `distance`は自分の位置から取得したい情報までの半径距離を示す
@@ -75,6 +76,8 @@ Root - User - ${uid} - uid : ${uid}
 |/Party|GET|{locationX: num, locationY: num, distance: num}|[{locationX: num, locationY: num, owner: pid, kind: num, message: string, dueday: num, dueyear: num, title: string}]|distance以内にあるPartyをオブジェクト配列で返す|
 |/Party|DELETE|nul|nul|期限切れのPartyを削除する(1日1回自動実行される)|
 |/HotSpot|GET|{locationX: num, locationY: num, distance: num}|[{locationX: num, locationY: num, n: num}]|ユーザの集中している地域を独自の計算で算出しオブジェクト配列で返す|
+|/TreeDecoration|POST|{kind: num, posX: num, posY: num, message: string, date: num, month: num, year: num}|nul|Decorationを追加|
+|/TreeDecoration|GET|{TreeKey: TreeKey}|[{kind: num, posX: num, posY: num, message: string, date: num, month: num, year: num}]|TreeKeyのDecorationをオブジェクト配列で返す|
 
 ## TreePotSystem（植木鉢システム）
 #### 目的：ツリーを育てるに値するかを様々な条件で判断し、ツリーを最適な場所で育てるためのシステム
