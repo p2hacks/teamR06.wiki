@@ -42,10 +42,22 @@ Root - User - ${uid} - uid : ${uid}
                            - locationX : num
                            - locationY : num
                            - PartyKey : ${PartyKey}
+    
+     - Flyer - ${FlyerKey} - year : num
+                           - month : num
+                           - date : num
+                           - message : string
+                           - time : string
+                           - FlyerKey : ${FlyerKey}
+                           - locationX : num
+                           - locationY : num
+                         
 ```
 ### 説明
 |パス|説明|
 |:---|:---|
+|/Flyer|POST|{year: num, month: num, date: num, message: string, time: string, FlyerKey: FlyerKey, locationX: num, locationY: num}|{FlyerKey: FlyerKey}|Flyerを追加して、そのFlyerのFlyerKeyを取得する|
+|/Flyer|GET|{locationX: num, locationY: num}|[{year: num, month: num, date: num, message: string, time: string, FlyerKey: FlyerKey, locationX: num, locationY: num}]|自分と一定の距離にある人の持つFlyerをすべて取得する|
 |/User|プライベート情報を格納できる。uid,pidの管理をしている(pidはパブリック)|
 |/Tree|ツリーの実態となるデータを格納する。|
 |/TreeDecoration|ツリーの装飾品の情報を格納する|
